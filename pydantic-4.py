@@ -13,7 +13,6 @@ MODEL_BASE_URL = os.environ.get("OPENAI_BASE_URL") # "https://aigateway.jhuapl.e
 MODEL_KEY = os.environ.get("OPENAI_API_KEY")
 
 
-
 # Our custom data
 weather_data = json.load(open("weather_data.json"))
 
@@ -29,8 +28,8 @@ class WeatherInfo(BaseModel):
 agent = Agent(
     OpenAIChatModel("gpt-4o-mini"),
     system_prompt="You are a helpful assistant that can check weather and retrieve user information.",
-    output_type=WeatherInfo,
-    output_retries=5
+    output_type=WeatherInfo, # Set a global output type for all agent runs
+    output_retries=5 # Add a retry policy for outputs that fail validation, with up to 5 retries
 )
 
 

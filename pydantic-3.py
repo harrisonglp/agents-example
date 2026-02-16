@@ -54,12 +54,6 @@ async def get_weather(ctx: RunContext[str], city: Optional[str] = None) -> str:
 # ----       Main       -----
 # ---------------------------
 async def main() -> None:
-    agent = Agent(
-        OpenAIChatModel("gpt-4o-mini"),
-        system_prompt=("You are a helpful assistant that can check weather and retrieve user information.")
-    )
-
-
     result = await agent.run(
         "What's the weather?",
         output_type=WeatherInfo,

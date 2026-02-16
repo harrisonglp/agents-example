@@ -9,8 +9,8 @@ import os
 
 
 # Required environment variables
-MODEL_BASE_URL = os.environ["OPENAI_BASE_URL"] # "https://aigateway.jhuapl.edu/v1"
-MODEL_KEY = os.environ["OPENAI_API_KEY"]
+MODEL_BASE_URL = os.environ.get("OPENAI_BASE_URL") # "https://aigateway.jhuapl.edu/v1"
+MODEL_KEY = os.environ.get("OPENAI_API_KEY")
 
 
 # Our custom data
